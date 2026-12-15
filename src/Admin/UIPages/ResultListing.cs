@@ -42,7 +42,7 @@ public class ResultListing(
             {
                 PageConfiguration.EnableExport(new ListingExportConfiguration
                 {
-                    FileName = $"SqlBrowser_{DateTime.Now:yyyyMMdd_HHmmss}.csv"
+                    FileName = $"SqlBrowser_{DateTime.Now:yyyyMMdd_HHmmss}"
                 });
             }
         }
