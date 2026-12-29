@@ -25,7 +25,12 @@ public class SqlQueryValidatorTests
         )",
         "EXECUTE xp_cmdshell 'dir *.exe'",
         "EXECUTE sp_configure 'xp_cmdshell', 1",
-        "BULK INSERT MyForm FROM 'https://test.blob.core.windows.net/public/hax/*.csv'"
+        "BULK INSERT MyForm FROM 'https://test.blob.core.windows.net/public/hax/*.csv'",
+        "SELECT * INTO CMS_UserCopy FROM CMS_User",
+        "SELECT * INTO #Users FROM CMS_User",
+        "WITH Users AS (SELECT UserID FROM CMS_User) SELECT * INTO CMS_UserCopy FROM Users",
+        "SELECT * FROM OPENROWSET(BULK 'C:\\test.txt', SINGLE_CLOB) AS Contents",
+        "SELECT UserID, (SELECT BulkColumn FROM OPENROWSET(BULK 'C:\\test.txt', SINGLE_CLOB) AS Contents) FROM CMS_User"
     ];
     private static readonly string[] safeStatements = [
         "SELECT * FROM CMS_User",

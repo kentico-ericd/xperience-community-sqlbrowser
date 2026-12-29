@@ -129,6 +129,21 @@ internal class SqlStatementVisitor : TSqlFragmentVisitor
     }
 
 
+    public override void Visit(SelectStatement node)
+    {
+        // SELECT INTO is parsed as a SelectStatement, but creates a new table
+        if (node.Into is not null)
+        {
+            IsValid = false;
+            ErrorMessage = "SELECT INTO statements are not allowed.";
+
+            return;
+        }
+
+        base.Visit(node);
+    }
+
+
     public override void Visit(InsertStatement node)
     {
         IsValid = false;
@@ -197,6 +212,15 @@ internal class SqlStatementVisitor : TSqlFragmentVisitor
         IsValid = false;
         ErrorMessage = "OPENROWSET function is not allowed as it could be used for unauthorized operations.";
     }
+
+
+    public override void Visit(BulkOpenRowset node)
+    {
+        // OPENROWSET(BULK ...) has a separate node type from other OPENROWSET calls
+        IsValid = false;
+        ErrorMessage = "OPENROWSET function is not allowed as it could be used for unauthorized operations.";
+    }
+
 
     public override void Visit(OpenQueryTableReference node)
     {
