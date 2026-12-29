@@ -13,9 +13,7 @@ namespace XperienceCommunity.SqlBrowser.Admin.UIPages;
 /// </summary>
 [UINavigation(false)]
 [UIEvaluatePermission(SystemPermissions.VIEW)]
-public class ResultListing(
-    ISqlBrowserResultProvider sqlBrowserQueryProvider,
-    IUIPermissionEvaluator permissionEvaluator) : DataContainerListingPage
+public class ResultListing(ISqlBrowserResultProvider sqlBrowserQueryProvider) : DataContainerListingPage
 {
     public override async Task ConfigurePage()
     {
@@ -36,15 +34,11 @@ public class ResultListing(
             ConfigureColumns();
             PageConfiguration.Caption = $"Results ({recordCount})";
             PageConfiguration.AddEditRowAction<ViewRecord>();
-
-            var exportPermission = await permissionEvaluator.Evaluate(SqlBrowserApplicationPage.EXPORT_PERMISSION);
-            if (exportPermission.Succeeded)
+            PageConfiguration.EnableExport(new ListingExportConfiguration
             {
-                PageConfiguration.EnableExport(new ListingExportConfiguration
-                {
-                    FileName = $"SqlBrowser_{DateTime.Now:yyyyMMdd_HHmmss}"
-                });
-            }
+                FileName = $"SqlBrowser_{DateTime.Now:yyyyMMdd_HHmmss}",
+                Permission = SqlBrowserApplicationPage.EXPORT_PERMISSION
+            });
         }
 
         await base.ConfigurePage();
