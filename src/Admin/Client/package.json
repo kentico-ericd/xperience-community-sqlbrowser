@@ -1,6 +1,6 @@
 {
   "name": "xperience-community-sql-browser",
-  "version": "6.0.1",
+  "version": "6.0.2",
   "description": "SQL browser admin project",
   "private": true,
   "scripts": {
@@ -19,11 +19,11 @@
     "@babel/preset-env": "^7.27.2",
     "@babel/preset-react": "^7.27.1",
     "@babel/preset-typescript": "^7.27.1",
-    "@kentico/xperience-webpack-config": "30.11.2",
+    "@kentico/xperience-webpack-config": "31.9.0",
     "@types/react": "^18.3.21",
     "@types/react-dom": "^18.3.7",
     "babel-loader": "^10.0.0",
-    "webpack": "5.99.8",
+    "webpack": "5.114.5",
     "webpack-cli": "^6.0.1",
     "webpack-dev-server": "^5.2.1"
   },
